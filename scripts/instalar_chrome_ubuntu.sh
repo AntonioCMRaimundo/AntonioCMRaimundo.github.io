@@ -10,6 +10,19 @@ erro()    { echo -e "${RED}[ERRO]${RESET}  $*"; }
 step()    { echo -e "\n${BOLD}${BLUE}==>${RESET}${BOLD} $*${RESET}"; }
 separador(){ echo -e "${BLUE}──────────────────────────────────────────────────────${RESET}"; }
 
+# Com "wget ... | sudo bash", a entrada padrão é o próprio script: a resposta precisa vir do terminal.
+ler_resposta() {
+    RESPOSTA=""
+    if [[ -t 0 ]]; then
+        read -r RESPOSTA || true
+    elif { : < /dev/tty; } 2>/dev/null; then
+        read -r RESPOSTA < /dev/tty || true
+    else
+        echo
+        warn "Nenhum terminal disponível para responder. Baixe o script e execute-o pelo terminal."
+    fi
+}
+
 clear
 echo -e "${BOLD}${WHITE}"
 echo "  ╔═══════════════════════════════════════════════════════╗"
@@ -40,7 +53,7 @@ ok "Arquitetura: ${ARCH} — compatível."
 if ! grep -qi "ubuntu" /etc/os-release 2>/dev/null; then
     warn "Sistema operacional não identificado como Ubuntu."
     echo -n -e "  ${YELLOW}Deseja continuar mesmo assim? [s/N]:${RESET} "
-    read -r RESPOSTA
+    ler_resposta
     [[ "$RESPOSTA" =~ ^[sS]$ ]] || { info "Instalação cancelada."; exit 0; }
 fi
 
@@ -51,7 +64,7 @@ if command -v google-chrome &>/dev/null; then
     VERSAO_ATUAL=$(google-chrome --version 2>/dev/null)
     warn "Google Chrome já está instalado: ${VERSAO_ATUAL}"
     echo -n -e "  ${YELLOW}Deseja reinstalar / atualizar? [s/N]:${RESET} "
-    read -r RESPOSTA
+    ler_resposta
     [[ "$RESPOSTA" =~ ^[sS]$ ]] || { info "Instalação cancelada pelo usuário."; exit 0; }
 fi
 

@@ -38,11 +38,11 @@
   </div>
 
   <div class="card" style="margin-bottom:1.5rem; border-left:4px solid var(--accent);">
-    <p><strong>Segurança:</strong> o script <strong>nunca</strong> adiciona o novo usuário ao grupo <code>sudo</code>, em nenhum modo. Se <code>sudo</code> aparecer na lista de grupos extras, ele é ignorado e o script emite um aviso.</p>
+    <p><strong>Segurança:</strong> o script <strong>nunca</strong> adiciona o novo usuário ao grupo <code>sudo</code> nem a outros grupos que dão poder de administrador (<code>admin</code>, <code>wheel</code>, <code>root</code>, <code>docker</code>, <code>lxd</code>, <code>incus-admin</code>, <code>libvirt</code>, <code>disk</code> e <code>shadow</code>), em nenhum modo. Se um deles aparecer na lista de grupos extras, ele é ignorado e o script emite um aviso.</p>
   </div>
 
   <div class="card" style="margin-bottom:1.5rem; border-left:4px solid var(--accent);">
-    <p><strong>Formato do login:</strong> use apenas letras minúsculas, números, <code>_</code> ou <code>-</code>, com até 32 caracteres, começando por letra ou <code>_</code>. <strong>Não use ponto</strong>: um login como <code>maria.souza</code> é recusado pelo script. Prefira, por exemplo, <code>msouza</code> ou <code>maria_souza</code>. No modo CSV, a linha com login inválido é ignorada e as demais continuam.</p>
+    <p><strong>Formato do login:</strong> use apenas letras minúsculas, números, ponto, <code>_</code> ou <code>-</code>, com até 32 caracteres, começando por letra ou <code>_</code>. O login não pode terminar em ponto nem ter dois pontos seguidos. Exemplos válidos: <code>msouza</code> e <code>maria.souza</code>. No modo CSV, a linha com login inválido é ignorada e as demais continuam.</p>
   </div>
 
   <div class="card" style="margin-bottom:1.5rem; border-left:4px solid var(--accent);">

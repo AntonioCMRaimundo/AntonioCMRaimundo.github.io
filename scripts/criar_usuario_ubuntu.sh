@@ -14,7 +14,10 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CSV_PADRAO="${SCRIPT_DIR}/usuarios.csv"
 
 CRIADOS=0; PULADOS=0; FALHAS=0
-GRUPOS_FINAL=(); GRUPOS_INEXISTENTES=(); SUDO_IGNORADO=0
+GRUPOS_FINAL=(); GRUPOS_INEXISTENTES=(); GRUPOS_BLOQUEADOS=()
+
+# Grupos que dão, direta ou indiretamente, poder de administrador (root).
+GRUPOS_ADMIN=(sudo admin wheel root docker lxd incus-admin libvirt disk shadow)
 
 uso() {
     cat <<'EOF'
@@ -25,7 +28,8 @@ Uso:
   sudo bash criar_usuario_ubuntu.sh <login> ["Nome"] [grupos]    Linha única (grupos separados por ;)
 
 CSV: nome_completo,login,grupos_extras   (cabeçalho opcional; grupos separados por ;)
-O usuário criado NUNCA é adicionado ao grupo sudo.
+O usuário criado NUNCA é adicionado ao grupo sudo nem a outros grupos com poder
+de administrador (admin, wheel, root, docker, lxd, incus-admin, libvirt, disk, shadow).
 EOF
 }
 
@@ -99,7 +103,7 @@ sugerir_login() {
     printf '%s' "${base:0:32}"
 }
 
-login_valido() { [[ "$1" =~ ^[a-z_][a-z0-9_-]{0,31}$ ]]; }
+login_valido() { [[ "$1" =~ ^[a-z_]([a-z0-9_.-]{0,30}[a-z0-9_-])?$ && "$1" != *..* ]]; }
 
 # O campo GECOS (-c) não pode conter ':' nem quebras de linha; ',' separa subcampos.
 sanear_nome() {
@@ -109,30 +113,46 @@ sanear_nome() {
     trim "$s"
 }
 
-# Regra absoluta: 'sudo' nunca é aplicado. Preenche GRUPOS_FINAL, GRUPOS_INEXISTENTES e SUDO_IGNORADO.
+grupo_admin() {
+    local a
+    for a in "${GRUPOS_ADMIN[@]}"; do
+        [[ "$1" == "$a" ]] && return 0
+    done
+    return 1
+}
+
+# Regra absoluta: grupos de GRUPOS_ADMIN nunca são aplicados.
+# Preenche GRUPOS_FINAL, GRUPOS_INEXISTENTES e GRUPOS_BLOQUEADOS.
 filtrar_grupos() {
-    local raw="$1" g
+    local raw="$1" g nome_g
     local -a lista
-    GRUPOS_FINAL=(); GRUPOS_INEXISTENTES=(); SUDO_IGNORADO=0
+    GRUPOS_FINAL=(); GRUPOS_INEXISTENTES=(); GRUPOS_BLOQUEADOS=()
     raw="${raw//[,;]/ }"
     read -ra lista <<< "$raw"
     for g in "${lista[@]}"; do
-        if [[ "${g,,}" == "sudo" ]]; then
-            SUDO_IGNORADO=1
+        if grupo_admin "${g,,}"; then
+            GRUPOS_BLOQUEADOS+=("$g")
             continue
         fi
-        if ! getent group "$g" >/dev/null 2>&1; then
+        # getent também aceita o número do grupo (ex.: 27 = sudo): valida pelo nome real.
+        nome_g=$(getent group "$g" 2>/dev/null | cut -d: -f1 || true)
+        if [[ -z "$nome_g" ]]; then
             GRUPOS_INEXISTENTES+=("$g")
             continue
         fi
+        if grupo_admin "$nome_g"; then
+            GRUPOS_BLOQUEADOS+=("$g")
+            continue
+        fi
+        g="$nome_g"
         case " ${GRUPOS_FINAL[*]:-} " in *" ${g} "*) continue ;; esac
         GRUPOS_FINAL+=("$g")
     done
 }
 
 avisar_grupos() {
-    if (( SUDO_IGNORADO )); then
-        warn "O grupo 'sudo' foi ignorado: este script nunca concede privilégios de administrador."
+    if (( ${#GRUPOS_BLOQUEADOS[@]} > 0 )); then
+        warn "Grupos ignorados por darem poder de administrador: ${GRUPOS_BLOQUEADOS[*]}"
     fi
     if (( ${#GRUPOS_INEXISTENTES[@]} > 0 )); then
         warn "Grupos inexistentes ignorados: ${GRUPOS_INEXISTENTES[*]}"
@@ -159,10 +179,10 @@ desfazer_conta() {
 
 # Retorno: 0 = criado · 1 = falha · 2 = ignorado (já existe)
 criar_usuario() {
-    local login="$1" nome="$2" grupos_raw="$3" nome_ok senha home
+    local login="$1" nome="$2" grupos_raw="$3" nome_ok senha home g
 
     if ! login_valido "$login"; then
-        erro "Login inválido: '${login}' (minúsculas, números, '_' ou '-'; até 32 caracteres; começar com letra ou '_')."
+        erro "Login inválido: '${login}' (minúsculas, números, '.', '_' ou '-'; até 32 caracteres; começar com letra ou '_'; sem terminar em ponto nem ter dois pontos seguidos)."
         return 1
     fi
     if getent passwd "$login" >/dev/null 2>&1; then
@@ -216,12 +236,14 @@ criar_usuario() {
     fi
     ok "Senha temporária definida e expirada (troca obrigatória no primeiro login)."
 
-    if id -nG "$login" | tr ' ' '\n' | grep -qx "sudo"; then
-        erro "O usuário '${login}' ficou no grupo sudo — operação desfeita."
-        desfazer_conta "$login"
-        return 1
-    fi
-    ok "Confirmado: '${login}' não pertence ao grupo sudo."
+    for g in $(id -nG "$login"); do
+        if grupo_admin "$g"; then
+            erro "O usuário '${login}' ficou no grupo '${g}', com poder de administrador — operação desfeita."
+            desfazer_conta "$login"
+            return 1
+        fi
+    done
+    ok "Confirmado: '${login}' não pertence ao grupo sudo nem a outro grupo de administrador."
 
     separador
     echo -e "  ${BOLD}Credenciais de acesso${RESET}"
@@ -268,7 +290,7 @@ modo_interativo() {
         login=$(trim "$login")
         login="${login:-$sugestao}"
         if ! login_valido "$login"; then
-            warn "Login inválido (minúsculas, números, '_' ou '-'; até 32 caracteres; começar com letra ou '_')."
+            warn "Login inválido (minúsculas, números, '.', '_' ou '-'; até 32 caracteres; começar com letra ou '_'; sem terminar em ponto nem ter dois pontos seguidos)."
             continue
         fi
         if getent passwd "$login" >/dev/null 2>&1 || getent group "$login" >/dev/null 2>&1; then
@@ -364,7 +386,7 @@ modo_csv() {
         else
             status="${YELLOW}${status} — será ignorado${RESET}"
         fi
-        (( SUDO_IGNORADO )) && status="${status} ${YELLOW}[sudo ignorado]${RESET}"
+        (( ${#GRUPOS_BLOQUEADOS[@]} > 0 )) && status="${status} ${YELLOW}[grupo ignorado: ${GRUPOS_BLOQUEADOS[*]}]${RESET}"
         printf "  %-3s %-26s %-16s %-22s %b\n" "$((i + 1))" "${NOMES[i]:-${LOGINS[i]}}" "${LOGINS[i]:--}" "${GRUPOS_FINAL[*]:--}" "$status"
     done
     separador
