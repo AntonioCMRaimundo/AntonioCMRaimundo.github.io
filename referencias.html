@@ -24,16 +24,171 @@
 <main>
   <h1>Referências Rápidas</h1>
 
-  <div class="card">
-    <div class="placeholder">
-      <div class="placeholder-icon">&#128274;</div>
-      <p><strong>Seção em construção</strong></p>
-      <p>Em breve: comandos úteis, atalhos e referências rápidas de TI.</p>
+  <div class="card card-ref">
+    <h2>Tomadas elétricas (padrão brasileiro)</h2>
+    <div class="tabela-rolagem">
+      <table class="tabela">
+        <thead><tr><th>Tipo</th><th>Pino do plugue</th><th>A tomada aceita</th><th>Uso comum</th></tr></thead>
+        <tbody>
+          <tr><td>10 A</td><td>4 mm</td><td>Só plugue de 10 A</td><td>Maioria dos aparelhos</td></tr>
+          <tr><td>20 A</td><td>4,8 mm</td><td>Plugues de 10 A e de 20 A</td><td>Aparelhos de maior consumo</td></tr>
+        </tbody>
+      </table>
     </div>
+    <p>Nunca retire o terceiro pino: ele é o aterramento e protege contra choque.</p>
+
+    <h2>Cores dos fios elétricos</h2>
+    <div class="tabela-rolagem">
+      <table class="tabela">
+        <thead><tr><th>Função</th><th>Cor</th></tr></thead>
+        <tbody>
+          <tr><td>Neutro</td><td><span class="cor" style="background:#7cc4f0"></span>Azul-claro</td></tr>
+          <tr><td>Terra (proteção)</td><td><span class="cor" style="background:linear-gradient(90deg,#2e9e4f 50%,#f5d90a 50%)"></span>Verde-amarelo ou verde</td></tr>
+          <tr><td>Fase</td><td>Qualquer outra cor</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Instalações antigas podem não seguir as cores. Confirme com um medidor e deixe o serviço elétrico para um eletricista.</p>
+  </div>
+
+  <div class="card card-ref">
+    <h2>Tomada e conector de rede (RJ45)</h2>
+    <div class="tabela-rolagem">
+      <table class="tabela">
+        <thead><tr><th>Pino</th><th>T568A</th><th>T568B</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><span class="cor" style="background:linear-gradient(90deg,#fff 50%,#2e9e4f 50%)"></span>Branco/verde</td><td><span class="cor" style="background:linear-gradient(90deg,#fff 50%,#f08a24 50%)"></span>Branco/laranja</td></tr>
+          <tr><td>2</td><td><span class="cor" style="background:#2e9e4f"></span>Verde</td><td><span class="cor" style="background:#f08a24"></span>Laranja</td></tr>
+          <tr><td>3</td><td><span class="cor" style="background:linear-gradient(90deg,#fff 50%,#f08a24 50%)"></span>Branco/laranja</td><td><span class="cor" style="background:linear-gradient(90deg,#fff 50%,#2e9e4f 50%)"></span>Branco/verde</td></tr>
+          <tr><td>4</td><td><span class="cor" style="background:#2a6fdb"></span>Azul</td><td><span class="cor" style="background:#2a6fdb"></span>Azul</td></tr>
+          <tr><td>5</td><td><span class="cor" style="background:linear-gradient(90deg,#fff 50%,#2a6fdb 50%)"></span>Branco/azul</td><td><span class="cor" style="background:linear-gradient(90deg,#fff 50%,#2a6fdb 50%)"></span>Branco/azul</td></tr>
+          <tr><td>6</td><td><span class="cor" style="background:#f08a24"></span>Laranja</td><td><span class="cor" style="background:#2e9e4f"></span>Verde</td></tr>
+          <tr><td>7</td><td><span class="cor" style="background:linear-gradient(90deg,#fff 50%,#7a4a21 50%)"></span>Branco/marrom</td><td><span class="cor" style="background:linear-gradient(90deg,#fff 50%,#7a4a21 50%)"></span>Branco/marrom</td></tr>
+          <tr><td>8</td><td><span class="cor" style="background:#7a4a21"></span>Marrom</td><td><span class="cor" style="background:#7a4a21"></span>Marrom</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Use o mesmo padrão nas duas pontas do cabo. Só os pares verde e laranja mudam de lugar entre os dois.</p>
+  </div>
+
+  <div class="card card-ref">
+    <h2>Comandos úteis no Windows</h2>
+    <div class="cmd-block">
+      <div class="cmd-header">
+        <div class="cmd-header-left"><span class="cmd-step">CMD</span><span class="cmd-title">Ver a configuração de rede completa</span></div>
+        <button class="btn-copy" onclick="copiarComando(this)">Copiar</button>
+      </div>
+      <pre class="cmd-code">ipconfig /all</pre>
+    </div>
+    <div class="cmd-block">
+      <div class="cmd-header">
+        <div class="cmd-header-left"><span class="cmd-step">CMD</span><span class="cmd-title">Limpar o cache de DNS</span></div>
+        <button class="btn-copy" onclick="copiarComando(this)">Copiar</button>
+      </div>
+      <pre class="cmd-code">ipconfig /flushdns</pre>
+    </div>
+    <div class="cmd-block">
+      <div class="cmd-header">
+        <div class="cmd-header-left"><span class="cmd-step">PowerShell</span><span class="cmd-title">Testar se uma porta responde (troque o endereço e a porta)</span></div>
+        <button class="btn-copy" onclick="copiarComando(this)">Copiar</button>
+      </div>
+      <pre class="cmd-code">Test-NetConnection -ComputerName www.exemplo.com.br -Port 443</pre>
+    </div>
+    <div class="cmd-block">
+      <div class="cmd-header">
+        <div class="cmd-header-left"><span class="cmd-step">CMD como Administrador</span><span class="cmd-title">Reparar a imagem do Windows (1º)</span></div>
+        <button class="btn-copy" onclick="copiarComando(this)">Copiar</button>
+      </div>
+      <pre class="cmd-code">DISM.exe /Online /Cleanup-Image /RestoreHealth</pre>
+    </div>
+    <div class="cmd-block">
+      <div class="cmd-header">
+        <div class="cmd-header-left"><span class="cmd-step">CMD como Administrador</span><span class="cmd-title">Verificar os arquivos do sistema (2º)</span></div>
+        <button class="btn-copy" onclick="copiarComando(this)">Copiar</button>
+      </div>
+      <pre class="cmd-code">sfc /scannow</pre>
+    </div>
+  </div>
+
+  <div class="card card-ref">
+    <h2>Comandos úteis no Ubuntu</h2>
+    <div class="cmd-block">
+      <div class="cmd-header">
+        <div class="cmd-header-left"><span class="cmd-step">Terminal</span><span class="cmd-title">Ver os endereços IP</span></div>
+        <button class="btn-copy" onclick="copiarComando(this)">Copiar</button>
+      </div>
+      <pre class="cmd-code">ip address</pre>
+    </div>
+    <div class="cmd-block">
+      <div class="cmd-header">
+        <div class="cmd-header-left"><span class="cmd-step">Terminal</span><span class="cmd-title">Ver o DNS em uso</span></div>
+        <button class="btn-copy" onclick="copiarComando(this)">Copiar</button>
+      </div>
+      <pre class="cmd-code">resolvectl status</pre>
+    </div>
+    <div class="cmd-block">
+      <div class="cmd-header">
+        <div class="cmd-header-left"><span class="cmd-step">Terminal</span><span class="cmd-title">Limpar o cache de DNS</span></div>
+        <button class="btn-copy" onclick="copiarComando(this)">Copiar</button>
+      </div>
+      <pre class="cmd-code">resolvectl flush-caches</pre>
+    </div>
+    <div class="cmd-block">
+      <div class="cmd-header">
+        <div class="cmd-header-left"><span class="cmd-step">Terminal</span><span class="cmd-title">Ver as portas abertas e os programas</span></div>
+        <button class="btn-copy" onclick="copiarComando(this)">Copiar</button>
+      </div>
+      <pre class="cmd-code">sudo ss -tulpn</pre>
+    </div>
+    <div class="cmd-block">
+      <div class="cmd-header">
+        <div class="cmd-header-left"><span class="cmd-step">Terminal</span><span class="cmd-title">Ver o espaço em disco</span></div>
+        <button class="btn-copy" onclick="copiarComando(this)">Copiar</button>
+      </div>
+      <pre class="cmd-code">df -h</pre>
+    </div>
+    <div class="cmd-block">
+      <div class="cmd-header">
+        <div class="cmd-header-left"><span class="cmd-step">Terminal</span><span class="cmd-title">Ver os erros desde a última inicialização</span></div>
+        <button class="btn-copy" onclick="copiarComando(this)">Copiar</button>
+      </div>
+      <pre class="cmd-code">journalctl -b -p err</pre>
+    </div>
+  </div>
+
+  <div class="card card-ref proc-section">
+    <h2>Ferramentas úteis</h2>
+    <p>Links para as páginas dos próprios fabricantes.</p>
+    <ul class="proc-list">
+      <li><a href="https://learn.microsoft.com/sysinternals/downloads/autoruns" target="_blank" rel="noopener"><span class="badge">Windows</span><span><strong>Autoruns</strong>: programas que iniciam junto com o Windows</span></a></li>
+      <li><a href="https://learn.microsoft.com/sysinternals/downloads/process-explorer" target="_blank" rel="noopener"><span class="badge">Windows</span><span><strong>Process Explorer</strong>: processos em execução, em detalhe</span></a></li>
+      <li><a href="https://learn.microsoft.com/sysinternals/downloads/tcpview" target="_blank" rel="noopener"><span class="badge">Windows</span><span><strong>TCPView</strong>: conexões de rede abertas por programa</span></a></li>
+      <li><a href="https://www.microsoft.com/software-download/windows11" target="_blank" rel="noopener"><span class="badge">Windows</span><span><strong>Download do Windows 11</strong>: mídia de instalação e imagem ISO</span></a></li>
+      <li><a href="https://rufus.ie/" target="_blank" rel="noopener"><span class="badge">Windows</span><span><strong>Rufus</strong>: cria pendrive de instalação a partir de uma ISO</span></a></li>
+      <li><a href="https://simet.nic.br/" target="_blank" rel="noopener"><span class="badge">Internet</span><span><strong>SIMET</strong>: teste de velocidade e qualidade, do NIC.br</span></a></li>
+      <li><a href="https://registro.br/tecnologia/ferramentas/whois/" target="_blank" rel="noopener"><span class="badge">Internet</span><span><strong>Whois do Registro.br</strong>: dados de um domínio .br</span></a></li>
+      <li><a href="https://help.ui.com/hc/en-us/articles/205204150-Using-WiFiman" target="_blank" rel="noopener"><span class="badge">Internet</span><span><strong>WiFiman</strong>: sinal e velocidade do Wi-Fi no celular, da Ubiquiti</span></a></li>
+      <li><a href="https://toolbox.googleapps.com/apps/checkmx/" target="_blank" rel="noopener"><span class="badge">E-mail</span><span><strong>Check MX</strong>: confere o DNS de e-mail de um domínio, do Google</span></a></li>
+      <li><a href="https://toolbox.googleapps.com/apps/messageheader/" target="_blank" rel="noopener"><span class="badge">E-mail</span><span><strong>Messageheader</strong>: mostra o caminho e os atrasos de uma mensagem</span></a></li>
+    </ul>
   </div>
 </main>
 
 <footer>ACMR Consultoria &middot; Rio de Janeiro &middot; RJ</footer>
+
+<script>
+function copiarComando(btn) {
+  var code = btn.closest('.cmd-block').querySelector('.cmd-code');
+  navigator.clipboard.writeText(code.textContent.trim()).then(function () {
+    btn.textContent = 'Copiado!';
+    btn.classList.add('copied');
+    setTimeout(function () {
+      btn.textContent = 'Copiar';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+}
+</script>
 
 </body>
 </html>

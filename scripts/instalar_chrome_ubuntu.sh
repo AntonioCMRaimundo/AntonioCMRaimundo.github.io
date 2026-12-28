@@ -27,8 +27,8 @@ clear
 echo -e "${BOLD}${WHITE}"
 echo "  ╔═══════════════════════════════════════════════════════╗"
 echo "  ║   Instalação do Google Chrome — Ubuntu 24.04 / 26.04  ║"
-echo "  ║          Canal Stable · Repositório APT oficial        ║"
-echo "  ║                  ACMR Consultoria                      ║"
+echo "  ║          Canal Stable · Repositório APT oficial       ║"
+echo "  ║                  ACMR Consultoria                     ║"
 echo "  ╚═══════════════════════════════════════════════════════╝"
 echo -e "${RESET}"
 separador

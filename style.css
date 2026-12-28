@@ -278,6 +278,30 @@ footer {
   line-height: 1.6;
 }
 
+/* ── Tabelas ── */
+.card-ref > h2:first-child { margin-top: 0; }
+
+.card-ref .badge { white-space: nowrap; }
+
+.tabela-rolagem { overflow-x: auto; margin-bottom: 0.75rem; }
+
+.tabela { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+
+.tabela th,
+.tabela td { text-align: left; padding: 0.55rem 0.6rem; border-bottom: 1px solid #eee; }
+
+.tabela th { background: #eef2fa; color: var(--primary); }
+
+.cor {
+  display: inline-block;
+  width: 1.6rem;
+  height: 0.85rem;
+  margin-right: 0.5rem;
+  border: 1px solid #999;
+  border-radius: 3px;
+  vertical-align: middle;
+}
+
 /* ── Placeholder ── */
 .placeholder {
   text-align: center;

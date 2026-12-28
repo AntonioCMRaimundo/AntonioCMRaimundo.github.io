@@ -27,8 +27,8 @@ clear
 echo -e "${BOLD}${WHITE}"
 echo "  ╔═══════════════════════════════════════════════════════╗"
 echo "  ║ Instalação do TeamViewer Host — Ubuntu 24.04 / 26.04  ║"
-echo "  ║         Acesso remoto não assistido · Pacote .deb      ║"
-echo "  ║                  ACMR Consultoria                      ║"
+echo "  ║         Acesso remoto não assistido · Pacote .deb     ║"
+echo "  ║                  ACMR Consultoria                     ║"
 echo "  ╚═══════════════════════════════════════════════════════╝"
 echo -e "${RESET}"
 separador
