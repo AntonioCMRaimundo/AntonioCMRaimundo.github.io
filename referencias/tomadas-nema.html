@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tomadas NEMA · ACMR</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header>
+  <a class="logo" href="../index.html">
+    <img src="../logo_ACMR.jpg" alt="ACMR Consultoria" height="48" style="border-radius:4px;">
+    <div class="logo-name">ACMR<span>Consultoria</span></div>
+  </a>
+  <nav>
+    <a href="../index.html">Início</a>
+    <a href="../suporte-remoto.html">Suporte Remoto</a>
+    <a href="../procedimentos.html">Procedimentos</a>
+    <a href="../referencias.html" class="active">Referências</a>
+  </nav>
+</header>
+
+<main>
+  <div class="breadcrumb">
+    <a href="../referencias.html">Referências</a>
+    <span>›</span>
+    Tomadas NEMA
+  </div>
+
+  <h1>Tomadas NEMA (padrão americano)</h1>
+
+  <div class="card card-ref">
+    <h2>Como ler o código</h2>
+    <p>Exemplo: <strong>L6-30R</strong></p>
+    <div class="tabela-rolagem">
+      <table class="tabela">
+        <thead><tr><th>Parte</th><th>Significado</th></tr></thead>
+        <tbody>
+          <tr><td>L</td><td>Com trava: o plugue encaixa e gira. Sem o L, os pinos são retos.</td></tr>
+          <tr><td>6</td><td>Família: define a tensão e os contatos (fases, neutro e terra)</td></tr>
+          <tr><td>30</td><td>Corrente máxima, em ampères</td></tr>
+          <tr><td>R ou P</td><td>R é a tomada (receptacle). P é o plugue.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Como ler as figuras</h2>
+    <p class="nema-legenda">
+      <span><span class="cor" style="background:#2e9e4f"></span>Terra</span>
+      <span><span class="cor" style="background:#7cc4f0"></span>Neutro</span>
+      <span><span class="cor" style="background:#333"></span>Fase</span>
+    </p>
+    <p>As figuras mostram a tomada vista de frente. No plugue, o desenho é espelhado. Elas são simplificadas e servem para identificar o tipo, não para medir. As cores indicam a função do contato, não a cor do fio.</p>
+    <p>A tensão indicada é a nominal do conector. Confirme com um medidor antes de ligar qualquer equipamento e deixe o serviço elétrico para um eletricista.</p>
+  </div>
+
+  <div class="card card-ref">
+    <h2>Retas (sem trava)</h2>
+    <section class="nema-familia">
+      <h3>5 · 125 V</h3>
+      <p>2 polos, 3 fios: fase, neutro e terra</p>
+      <div class="nema-grade">
+        <figure><svg viewBox="0 0 120 120" role="img" aria-label="Face da tomada NEMA 5-15"><circle class="nc" cx="60" cy="60" r="56"/><rect class="nf" x="32.6" y="52.4" width="13.3" height="27.4"/><rect class="nn" x="73.9" y="46" width="13.3" height="40"/><path class="nt" d="M49.2 19.1H70.8V28A10.8 10.8 0 0 1 49.2 28Z"/></svg><figcaption><strong>5-15</strong>15 A</figcaption></figure>
+        <figure><svg viewBox="0 0 120 120" role="img" aria-label="Face da tomada NEMA 5-20"><circle class="nc" cx="60" cy="60" r="56"/><rect class="nf" x="32.6" y="52.4" width="13.3" height="27.4"/><path class="nt" d="M49.3 19.1H70.7V28A10.7 10.7 0 0 1 49.3 28Z"/><path class="nn" d="M101.9 59.5L87.2 59.5L87.2 46L73.9 46L73.9 86.1L87.2 86.1L87.2 73L101.9 73Z"/></svg><figcaption><strong>5-20</strong>20 A</figcaption></figure>
+        <figure><svg viewBox="0 0 120 120" role="img" aria-label="Face da tomada NEMA 5-30"><circle class="nc" cx="60" cy="60" r="56"/><rect class="nf" x="32.6" y="52.4" width="13.3" height="27.4"/><path class="nt" d="M49.2 19.1H70.8V28A10.8 10.8 0 0 1 49.2 28Z"/><path class="nn" d="M59.4 67.2L74.2 67.2L74.2 80.7L87.5 80.7L87.5 53.7L59.4 53.7Z"/></svg><figcaption><strong>5-30</strong>30 A</figcaption></figure>
+        <figure><svg viewBox="0 0 120 120" role="img" aria-label="Face da tomada NEMA 5-50"><circle class="nc" cx="60" cy="60" r="56"/><path class="nt" d="M49.7 19.1H70.3V28.3A10.3 10.3 0 0 1 49.7 28.3Z"/><rect class="nn" x="73.8" y="48.3" width="12.9" height="41"/><rect class="nf" x="23" y="54" width="13" height="25.9"/></svg><figcaption><strong>5-50</strong>50 A</figcaption></figure>
+      </div>
+    </section>
+    <section class="nema-familia">
+      <h3>6 · 250 V</h3>
+      <p>2 polos, 3 fios: duas fases e terra</p>
+      <div class="nema-grade">
+        <figure><svg viewBox="0 0 120 120" role="img" aria-label="Face da tomada NEMA 6-15"><circle class="nc" cx="60" cy="60" r="56"/><rect class="nf" x="21.8" y="65.7" width="27.4" height="13.3"/><rect class="nf" x="70.8" y="65.7" width="27.4" height="13.3"/><path class="nt" d="M49.2 19.1H70.8V28A10.8 10.8 0 0 1 49.2 28Z"/></svg><figcaption><strong>6-15</strong>15 A</figcaption></figure>
+        <figure><svg viewBox="0 0 120 120" role="img" aria-label="Face da tomada NEMA 6-20"><circle class="nc" cx="60" cy="60" r="56"/><rect class="nf" x="24.2" y="59" width="27.4" height="13.3"/><path class="nt" d="M49.3 19.1H70.7V28A10.7 10.7 0 0 1 49.3 28Z"/><path class="nf" d="M102 59.5L87.2 59.5L87.2 46L73.9 46L73.9 86.1L87.2 86.1L87.2 73L102 73Z"/></svg><figcaption><strong>6-20</strong>20 A</figcaption></figure>
+        <figure><svg viewBox="0 0 120 120" role="img" aria-label="Face da tomada NEMA 6-30"><circle class="nc" cx="60" cy="60" r="56"/><rect class="nf" x="23.4" y="60.8" width="25.8" height="13.6"/><rect class="nf" x="70.6" y="60.8" width="25.8" height="13.6"/><path class="nt" d="M49.3 18.2H70.7V27.5A10.7 10.7 0 0 1 49.3 27.5Z"/></svg><figcaption><strong>6-30</strong>30 A</figcaption></figure>
+        <figure><svg viewBox="0 0 120 120" role="img" aria-label="Face da tomada NEMA 6-50"><circle class="nc" cx="60" cy="60" r="56"/><path class="nt" d="M49.7 19.1H70.3V28.3A10.3 10.3 0 0 1 49.7 28.3Z"/><rect class="nf" x="29" y="48.3" width="13" height="41"/><rect class="nf" x="79.8" y="53.8" width="13" height="25.9"/></svg><figcaption><strong>6-50</strong>50 A</figcaption></figure>
+      </div>
+    </section>
+    <section class="nema-familia">
+      <h3>14 · 125/250 V</h3>
+      <p>3 polos, 4 fios: duas fases, neutro e terra</p>
+      <div class="nema-grade">
+        <figure><svg viewBox="0 0 120 120" role="img" aria-label="Face da tomada NEMA 14-30"><circle class="nc" cx="60" cy="60" r="56"/><path class="nt" d="M49.7 16.4H70.3V25.6A10.3 10.3 0 0 1 49.7 25.6Z"/><path class="nn" d="M48 74.3L73.5 74.3L73.5 100.5L60.7 100.5L60.7 87L48 87Z"/><rect class="nf" x="25.8" y="39.9" width="13" height="35.7"/><rect class="nf" x="82" y="40.3" width="13" height="35.7"/></svg><figcaption><strong>14-30</strong>30 A</figcaption></figure>
+        <figure><svg viewBox="0 0 120 120" role="img" aria-label="Face da tomada NEMA 14-50"><circle class="nc" cx="60" cy="60" r="56"/><path class="nt" d="M49.7 16.4H70.3V25.6A10.3 10.3 0 0 1 49.7 25.6Z"/><rect class="nf" x="25.8" y="39.9" width="13" height="35.7"/><rect class="nf" x="82" y="40.3" width="12.9" height="35.7"/><rect class="nn" x="53.9" y="69.9" width="13" height="35.7"/></svg><figcaption><strong>14-50</strong>50 A</figcaption></figure>
+        <figure><svg viewBox="0 0 120 120" role="img" aria-label="Face da tomada NEMA 14-60"><circle class="nc" cx="60" cy="60" r="56"/><path class="nt" d="M49.7 16.4H70.3V25.6A10.3 10.3 0 0 1 49.7 25.6Z"/><rect class="nf" x="25.8" y="39.9" width="13" height="35.7"/><rect class="nf" x="82" y="40.3" width="13" height="35.7"/><rect class="nn" x="44" y="83.9" width="34.9" height="13"/></svg><figcaption><strong>14-60</strong>60 A</figcaption></figure>
+      </div>
+    </section>
+  </div>
+
+  <div class="card card-ref">
+    <h2>Com trava (letra L)</h2>
+    <section class="nema-familia">
+      <h3>L5 · 125 V</h3>
+      <p>2 polos, 3 fios: fase, neutro e terra</p>
+      <div class="nema-grade">
+        <figure><svg viewBox="0 0 120 120" role="img" aria-label="Face da tomada NEMA L5-15"><circle class="nc" cx="60" cy="60" r="56"/><path class="nt" d="M28.2 77.2A36 36 0 0 1 29.5 40.5L39.5 46.9A24 24 0 0 0 36.2 64.7L46 60.7L47.7 66.7Z"/><path class="nf" d="M95.8 65.2A36 36 0 0 1 70.5 94.6L67.1 83.3A24 24 0 0 0 84 63.5Z"/><path class="nn" d="M54.8 24.2A36 36 0 0 1 85.3 34.2L77 42.7A24 24 0 0 0 56.5 35.9Z"/></svg><figcaption><strong>L5-15</strong>15 A</figcaption></figure>
+        <figure><svg viewBox="0 0 120 120" role="img" aria-label="Face da tomada NEMA L5-20"><circle class="nc" cx="60" cy="60" r="56"/><path class="nf" d="M95.1 68.6A36 36 0 0 1 75.2 92.9L70.2 82.1A24 24 0 0 0 83.6 65.8Z"/><path class="nt" d="M27.4 75.6A36 36 0 0 1 30.6 38.9L48.6 51.8L46.2 57.6L36.9 52.3A24 24 0 0 0 38.1 70.5Z"/><path class="nn" d="M61.3 23.8A36 36 0 0 1 83.4 32.4L75.7 41.5A24 24 0 0 0 60.9 35.7Z"/></svg><figcaption><strong>L5-20</strong>20 A</figcaption></figure>
+        <figure><svg viewBox="0 0 120 120" role="img" aria-label="Face da tomada NEMA L5-30"><circle class="nc" cx="60" cy="60" r="56"/><path class="nf" d="M94.9 69.4A36 36 0 0 1 71.9 94.2L68 82.9A24 24 0 0 0 83.5 66.3Z"/><path class="nt" d="M27.9 76.7A36 36 0 0 1 28.4 42.4L47.7 53.2L46 59.2L36.2 55A24 24 0 0 0 38.4 71.2Z"/><path class="nn" d="M50.7 25A36 36 0 0 1 83.9 32.9L76.1 41.8A24 24 0 0 0 53.7 36.5Z"/></svg><figcaption><strong>L5-30</strong>30 A</figcaption></figure>
+      </div>
+    </section>
+    <section class="nema-familia">
+      <h3>L6 · 250 V</h3>
+      <p>2 polos, 3 fios: duas fases e terra</p>
+      <div class="nema-grade">
+        <figure><svg viewBox="0 0 120 120" role="img" aria-label="Face da tomada NEMA L6-15"><circle class="nc" cx="60" cy="60" r="56"/><path class="nf" d="M54.9 24.2A36 36 0 0 1 85.3 34.2L77 42.7A24 24 0 0 0 56.5 35.9Z"/><path class="nt" d="M32.3 83.3A36 36 0 0 1 23.9 57.4L14.2 52.6L16.7 43.2L37.4 51.2A24 24 0 0 0 41.4 75.6Z"/><path class="nf" d="M95.8 65.2A36 36 0 0 1 70.5 94.6L67.1 83.3A24 24 0 0 0 84 63.5Z"/></svg><figcaption><strong>L6-15</strong>15 A</figcaption></figure>
+        <figure><svg viewBox="0 0 120 120" role="img" aria-label="Face da tomada NEMA L6-20"><circle class="nc" cx="60" cy="60" r="56"/><path class="nf" d="M64.1 24A36 36 0 0 1 90.6 40.8L80.6 47.1A24 24 0 0 0 62.7 35.9Z"/><path class="nt" d="M27.4 75.6A36 36 0 0 1 30.6 39L48.6 51.8L46.2 57.6L36.9 52.3A24 24 0 0 0 38.1 70.5Z"/><path class="nf" d="M87.8 83.2A36 36 0 0 1 67.4 95.4L65 83.8A24 24 0 0 0 78.6 75.6Z"/></svg><figcaption><strong>L6-20</strong>20 A</figcaption></figure>
+        <figure><svg viewBox="0 0 120 120" role="img" aria-label="Face da tomada NEMA L6-30"><circle class="nc" cx="60" cy="60" r="56"/><path class="nf" d="M60.5 23.8A36 36 0 0 1 88.6 37.8L79.2 45.1A24 24 0 0 0 60.3 35.7Z"/><path class="nt" d="M29.1 78.8A36 36 0 0 1 28.6 42L47.8 53L46 59L36.3 54.7A24 24 0 0 0 39.2 72.6Z"/><path class="nf" d="M93.1 74.6A36 36 0 0 1 77 92L71.4 81.5A24 24 0 0 0 82.2 69.8Z"/></svg><figcaption><strong>L6-30</strong>30 A</figcaption></figure>
+      </div>
+    </section>
+    <section class="nema-familia">
+      <h3>L7 · 277 V</h3>
+      <p>2 polos, 3 fios: fase, neutro e terra</p>
+      <div class="nema-grade">
+        <figure><svg viewBox="0 0 120 120" role="img" aria-label="Face da tomada NEMA L7-15"><circle class="nc" cx="60" cy="60" r="56"/><path class="nt" d="M29.1 78.8A36 36 0 0 1 28.1 43L47.6 53.4L46 59.4L36.1 55.4A24 24 0 0 0 39.2 72.6Z"/><path class="nf" d="M91.3 78.1A36 36 0 0 1 60.7 96.2L60.5 84.3A24 24 0 0 0 81.1 72.1Z"/><path class="nn" d="M64.7 24.1A36 36 0 0 1 91.4 42L81.1 47.9A24 24 0 0 0 63.2 35.9Z"/></svg><figcaption><strong>L7-15</strong>15 A</figcaption></figure>
+        <figure><svg viewBox="0 0 120 120" role="img" aria-label="Face da tomada NEMA L7-20"><circle class="nc" cx="60" cy="60" r="56"/><path class="nf" d="M87.5 83.5A36 36 0 0 1 70.5 94.6L67.1 83.3A24 24 0 0 0 78.5 75.8Z"/><path class="nn" d="M71 25.5A36 36 0 0 1 94.1 47.9L82.9 51.9A24 24 0 0 0 67.4 36.9Z"/><path class="nt" d="M32.3 83.3A36 36 0 0 1 23.9 57.4L14.2 52.6L16.7 43.2L37.3 51.2A24 24 0 0 0 41.4 75.6Z"/></svg><figcaption><strong>L7-20</strong>20 A</figcaption></figure>
+        <figure><svg viewBox="0 0 120 120" role="img" aria-label="Face da tomada NEMA L7-30"><circle class="nc" cx="60" cy="60" r="56"/><path class="nf" d="M94 72.5A36 36 0 0 1 63.1 96L62.1 84.2A24 24 0 0 0 82.8 68.4Z"/><path class="nn" d="M68.2 24.8A36 36 0 0 1 93.1 45.4L82.2 50.2A24 24 0 0 0 65.5 36.3Z"/><path class="nt" d="M32.3 83.3A36 36 0 0 1 23.9 57.5L14.2 52.6L16.7 43.2L37.3 51.2A24 24 0 0 0 41.4 75.6Z"/></svg><figcaption><strong>L7-30</strong>30 A</figcaption></figure>
+      </div>
+    </section>
+    <section class="nema-familia">
+      <h3>L8 · 480 V</h3>
+      <p>2 polos, 3 fios: duas fases e terra</p>
+      <div class="nema-grade">
+        <figure><svg viewBox="0 0 120 120" role="img" aria-label="Face da tomada NEMA L8-20"><circle class="nc" cx="60" cy="60" r="56"/><path class="nf" d="M67.3 24.6A36 36 0 0 1 92.8 44.6L82 49.7A24 24 0 0 0 64.9 36.2Z"/><path class="nt" d="M32.3 83.3A36 36 0 0 1 23.9 57.4L14.2 52.6L16.7 43.2L37.4 51.2A24 24 0 0 0 41.4 75.6Z"/><path class="nf" d="M93.7 73A36 36 0 0 1 62.7 96.1L61.8 84.2A24 24 0 0 0 82.7 68.8Z"/></svg><figcaption><strong>L8-20</strong>20 A</figcaption></figure>
+        <figure><svg viewBox="0 0 120 120" role="img" aria-label="Face da tomada NEMA L8-30"><circle class="nc" cx="60" cy="60" r="56"/><path class="nf" d="M93.9 72.5A36 36 0 0 1 63.1 96L62.1 84.2A24 24 0 0 0 82.8 68.4Z"/><path class="nt" d="M32.3 83.3A36 36 0 0 1 23.9 57.5L14.2 52.6L16.7 43.2L37.3 51.2A24 24 0 0 0 41.4 75.6Z"/><path class="nf" d="M69.8 25.2A36 36 0 0 1 89 38.4L79.5 45.5A24 24 0 0 0 66.6 36.6Z"/></svg><figcaption><strong>L8-30</strong>30 A</figcaption></figure>
+      </div>
+    </section>
+    <section class="nema-familia">
+      <h3>L14 · 125/250 V</h3>
+      <p>3 polos, 4 fios: duas fases, neutro e terra</p>
+      <div class="nema-grade">
+        <figure><svg viewBox="0 0 120 120" role="img" aria-label="Face da tomada NEMA L14-20"><circle class="nc" cx="60" cy="60" r="56"/><path class="nt" d="M32.3 83.3A36 36 0 0 1 23.9 57.4L14.2 52.6L16.7 43.2L37.4 51.2A24 24 0 0 0 41.4 75.6Z"/><path class="nf" d="M77.5 91.7A36 36 0 0 1 43.2 92.1L48.7 81.5A24 24 0 0 0 71.7 81.3Z"/><path class="nn" d="M94.8 50.3A36 36 0 0 1 93.8 73L82.7 68.7A24 24 0 0 0 83.4 53.5Z"/><path class="nf" d="M42.2 28.5A36 36 0 0 1 76.8 27.9L71.3 38.5A24 24 0 0 0 48 38.8Z"/></svg><figcaption><strong>L14-20</strong>20 A</figcaption></figure>
+        <figure><svg viewBox="0 0 120 120" role="img" aria-label="Face da tomada NEMA L14-30"><circle class="nc" cx="60" cy="60" r="56"/><path class="nt" d="M32.2 83.1A36 36 0 0 1 26.3 46.8L46.9 54.9L46 61.1L35.8 58.2A24 24 0 0 0 41.3 75.5Z"/><path class="nf" d="M76.3 92.3A36 36 0 0 1 42 91.4L47.9 81.1A24 24 0 0 0 71 81.7Z"/><path class="nn" d="M94.7 49.9A36 36 0 0 1 93.5 73.6L82.5 69.1A24 24 0 0 0 83.3 53.2Z"/><path class="nf" d="M40.6 29.5A36 36 0 0 1 75.6 27.4L70.5 38.1A24 24 0 0 0 47 39.5Z"/></svg><figcaption><strong>L14-30</strong>30 A</figcaption></figure>
+      </div>
+    </section>
+    <section class="nema-familia">
+      <h3>L15 · 250 V trifásico</h3>
+      <p>3 polos, 4 fios: três fases e terra</p>
+      <div class="nema-grade">
+        <figure><svg viewBox="0 0 120 120" role="img" aria-label="Face da tomada NEMA L15-20"><circle class="nc" cx="60" cy="60" r="56"/><path class="nt" d="M30.8 81.3A36 36 0 0 1 24.2 54.9L14.8 49.4L18 40.2L38 49.6A24 24 0 0 0 40.4 74.3Z"/><path class="nf" d="M77.5 91.7A36 36 0 0 1 43.2 92.1L48.7 81.5A24 24 0 0 0 71.7 81.3Z"/><path class="nf" d="M48.5 25.7A36 36 0 0 1 71.3 25.6L67.6 36.9A24 24 0 0 0 52.3 37Z"/><path class="nf" d="M89.4 38.9A36 36 0 0 1 91.4 78L81.1 72.1A24 24 0 0 0 79.7 45.8Z"/></svg><figcaption><strong>L15-20</strong>20 A</figcaption></figure>
+        <figure><svg viewBox="0 0 120 120" role="img" aria-label="Face da tomada NEMA L15-30"><circle class="nc" cx="60" cy="60" r="56"/><path class="nt" d="M32.2 83.1A36 36 0 0 1 26.3 46.8L46.9 54.9L46 61.1L35.8 58.2A24 24 0 0 0 41.3 75.5Z"/><path class="nf" d="M76.3 92.3A36 36 0 0 1 42 91.4L47.9 81.1A24 24 0 0 0 71 81.7Z"/><path class="nf" d="M43.2 27.9A36 36 0 0 1 66.7 24.4L64.5 36.1A24 24 0 0 0 48.7 38.5Z"/><path class="nf" d="M92.8 44.8A36 36 0 0 1 90.3 79.8L80.3 73.3A24 24 0 0 0 82.1 49.8Z"/></svg><figcaption><strong>L15-30</strong>30 A</figcaption></figure>
+      </div>
+    </section>
+    <section class="nema-familia">
+      <h3>L16 · 480 V trifásico</h3>
+      <p>3 polos, 4 fios: três fases e terra</p>
+      <div class="nema-grade">
+        <figure><svg viewBox="0 0 120 120" role="img" aria-label="Face da tomada NEMA L16-20"><circle class="nc" cx="60" cy="60" r="56"/><path class="nt" d="M30.8 81.3A36 36 0 0 1 24.2 55L14.8 49.4L18 40.2L38 49.7A24 24 0 0 0 40.4 74.3Z"/><path class="nf" d="M42.9 28.1A36 36 0 0 1 77.1 28.1L71.5 38.6A24 24 0 0 0 48.5 38.6Z"/><path class="nf" d="M71.1 94.4A36 36 0 0 1 48.4 94.3L52.2 83A24 24 0 0 0 67.5 83.1Z"/><path class="nf" d="M91.2 41.7A36 36 0 0 1 92.3 76.3L81.7 70.9A24 24 0 0 0 81 47.7Z"/></svg><figcaption><strong>L16-20</strong>20 A</figcaption></figure>
+        <figure><svg viewBox="0 0 120 120" role="img" aria-label="Face da tomada NEMA L16-30"><circle class="nc" cx="60" cy="60" r="56"/><path class="nt" d="M32.2 83.1A36 36 0 0 1 26.3 46.8L46.9 54.9L46 61.1L35.8 58.2A24 24 0 0 0 41.3 75.5Z"/><path class="nf" d="M43.4 27.8A36 36 0 0 1 77.8 28.5L71.9 38.8A24 24 0 0 0 48.9 38.4Z"/><path class="nf" d="M73.1 93.7A36 36 0 0 1 49.4 94.6L52.9 83.2A24 24 0 0 0 68.8 82.7Z"/><path class="nf" d="M92.8 44.8A36 36 0 0 1 90.3 79.8L80.3 73.3A24 24 0 0 0 82.1 49.8Z"/></svg><figcaption><strong>L16-30</strong>30 A</figcaption></figure>
+      </div>
+    </section>
+    <section class="nema-familia">
+      <h3>L21 · 120/208 V trifásico</h3>
+      <p>4 polos, 5 fios: três fases, neutro e terra</p>
+      <div class="nema-grade">
+        <figure><svg viewBox="0 0 120 120" role="img" aria-label="Face da tomada NEMA L21-20"><circle class="nc" cx="60" cy="60" r="56"/><path class="nn" d="M22.1 86.9L17.4 78.4L25.6 71.3A36 36 0 0 1 26.6 46L37.6 50.6A24 24 0 0 0 40.2 74.1Z"/><path class="nf" d="M80.4 89.9A36 36 0 0 1 46.3 93.5L50.8 82.5A24 24 0 0 0 73.7 80.1Z"/><path class="nf" d="M93.7 46.9A36 36 0 0 1 95.1 68.7L83.6 65.8A24 24 0 0 0 82.6 51.2Z"/><circle class="nt" cx="60" cy="60" r="9.5"/><path class="nf" d="M43.3 27.9A36 36 0 0 1 78 28.6L72.1 38.9A24 24 0 0 0 48.8 38.4Z"/></svg><figcaption><strong>L21-20</strong>20 A</figcaption></figure>
+        <figure><svg viewBox="0 0 120 120" role="img" aria-label="Face da tomada NEMA L21-30"><circle class="nc" cx="60" cy="60" r="56"/><path class="nn" d="M31.2 81.9A36 36 0 0 1 25.8 48.1L37.1 52A24 24 0 0 0 37.2 68.3L46.2 62.8L48.8 68.5Z"/><path class="nf" d="M79.6 90.4A36 36 0 0 1 44.7 92.8L49.7 82A24 24 0 0 0 73.2 80.4Z"/><circle class="nt" cx="60" cy="60" r="9.5"/><path class="nf" d="M41.8 28.7A36 36 0 0 1 76.1 27.6L70.8 38.3A24 24 0 0 0 47.8 39Z"/><path class="nf" d="M94.1 47.8A36 36 0 0 1 94.9 69.7L83.4 66.5A24 24 0 0 0 82.9 51.8Z"/></svg><figcaption><strong>L21-30</strong>30 A</figcaption></figure>
+      </div>
+    </section>
+    <section class="nema-familia">
+      <h3>L22 · 277/480 V trifásico</h3>
+      <p>4 polos, 5 fios: três fases, neutro e terra</p>
+      <div class="nema-grade">
+        <figure><svg viewBox="0 0 120 120" role="img" aria-label="Face da tomada NEMA L22-20"><circle class="nc" cx="60" cy="60" r="56"/><path class="nn" d="M22.1 86.9L17.4 78.4L25.6 71.3A36 36 0 0 1 26.6 46L37.6 50.6A24 24 0 0 0 40.2 74.1Z"/><path class="nf" d="M80.4 89.9A36 36 0 0 1 46.3 93.5L50.8 82.5A24 24 0 0 0 73.7 80.1Z"/><path class="nf" d="M48.5 25.7A36 36 0 0 1 71.3 25.6L67.6 36.9A24 24 0 0 0 52.3 37Z"/><path class="nf" d="M91.2 41.7A36 36 0 0 1 93.2 74.4L82.3 69.7A24 24 0 0 0 81 47.7Z"/><circle class="nt" cx="60" cy="60" r="9.5"/></svg><figcaption><strong>L22-20</strong>20 A</figcaption></figure>
+        <figure><svg viewBox="0 0 120 120" role="img" aria-label="Face da tomada NEMA L22-30"><circle class="nc" cx="60" cy="60" r="56"/><path class="nn" d="M31.2 81.9A36 36 0 0 1 25.8 48.1L37 52A24 24 0 0 0 37.2 68.3L46.2 62.8L48.8 68.5Z"/><path class="nf" d="M49 25.5A36 36 0 0 1 70.7 25.4L67.2 36.8A24 24 0 0 0 52.6 36.8Z"/><path class="nf" d="M79.6 90.4A36 36 0 0 1 44.6 92.8L49.7 82A24 24 0 0 0 73.2 80.4Z"/><path class="nf" d="M89.6 39.2A36 36 0 0 1 93.3 74.1L82.4 69.4A24 24 0 0 0 79.9 46Z"/><circle class="nt" cx="60" cy="60" r="9.5"/></svg><figcaption><strong>L22-30</strong>30 A</figcaption></figure>
+      </div>
+    </section>
+    <section class="nema-familia">
+      <h3>L23 · 347/600 V trifásico</h3>
+      <p>4 polos, 5 fios: três fases, neutro e terra</p>
+      <div class="nema-grade">
+        <figure><svg viewBox="0 0 120 120" role="img" aria-label="Face da tomada NEMA L23-20"><circle class="nc" cx="60" cy="60" r="56"/><path class="nf" d="M43 28.1A36 36 0 0 1 78.6 29L72.5 39.2A24 24 0 0 0 48.6 38.6Z"/><path class="nn" d="M21.3 85.6L16.8 77L25.3 70.2A36 36 0 0 1 27 45.1L37.8 50A24 24 0 0 0 39.7 73.4Z"/><circle class="nt" cx="60" cy="60" r="9.5"/><path class="nf" d="M91.2 41.7A36 36 0 0 1 93.1 74.6L82.2 69.8A24 24 0 0 0 80.9 47.7Z"/><path class="nf" d="M71.8 94.2A36 36 0 0 1 48.3 94.2L52.2 83A24 24 0 0 0 68 83Z"/></svg><figcaption><strong>L23-20</strong>20 A</figcaption></figure>
+        <figure><svg viewBox="0 0 120 120" role="img" aria-label="Face da tomada NEMA L23-30"><circle class="nc" cx="60" cy="60" r="56"/><path class="nf" d="M43 28.1A36 36 0 0 1 78.6 29L72.5 39.2A24 24 0 0 0 48.6 38.6Z"/><circle class="nt" cx="60" cy="60" r="9.5"/><path class="nf" d="M91.2 41.7A36 36 0 0 1 93.1 74.6L82.2 69.8A24 24 0 0 0 80.9 47.7Z"/><path class="nf" d="M71.8 94.2A36 36 0 0 1 48.3 94.2L52.2 83A24 24 0 0 0 68 83Z"/><path class="nn" d="M32.9 83.9A36 36 0 0 1 26.3 46.8L37.4 51.1A24 24 0 0 0 37.8 70L46.5 63.8L49.5 69.3Z"/></svg><figcaption><strong>L23-30</strong>30 A</figcaption></figure>
+      </div>
+    </section>
+  </div>
+
+  <div class="card card-ref">
+    <h2>Fontes</h2>
+    <ul class="proc-list">
+      <li><a href="https://cdn.automationdirect.com/static/specs/wiringdevicesnemawiring.pdf" target="_blank" rel="noopener"><span class="badge">PDF</span><span><strong>AutomationDirect</strong>: diagramas de ligação NEMA (em inglês)</span></a></li>
+      <li><a href="https://cdn.automationdirect.com/static/specs/wiringdevicesselection.pdf" target="_blank" rel="noopener"><span class="badge">PDF</span><span><strong>AutomationDirect</strong>: tabela de tomadas e plugues NEMA (em inglês)</span></a></li>
+    </ul>
+  </div>
+</main>
+
+<footer>ACMR Consultoria &middot; Rio de Janeiro &middot; RJ</footer>
+
+</body>
+</html>

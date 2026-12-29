@@ -311,6 +311,26 @@ footer {
 
 .placeholder-icon { font-size: 3rem; margin-bottom: 1rem; }
 
+/* Tomadas NEMA */
+.nema-familia { padding: 0.9rem 0 0.4rem; border-top: 1px solid #eee; }
+
+.nema-familia h3 { color: var(--primary); margin: 0 0 0.2rem; font-size: 1.05rem; }
+
+.nema-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 0.75rem; margin: 0.75rem 0; }
+
+.nema-grade figure { margin: 0; text-align: center; }
+
+.nema-grade svg { width: 100%; max-width: 120px; display: block; margin: 0 auto 0.35rem; }
+
+.nema-grade figcaption strong { display: block; color: var(--primary); }
+
+.nema-legenda { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+
+.nc { fill: #fff; stroke: #8a94a6; stroke-width: 2; }
+.nt { fill: #2e9e4f; }
+.nn { fill: #7cc4f0; stroke: #3b7fa8; stroke-width: 1; }
+.nf { fill: #333; }
+
 /* ── Responsivo ── */
 @media (max-width: 620px) {
   header { padding: 0 1rem; }
