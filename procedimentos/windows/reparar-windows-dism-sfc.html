@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Windows - Reparar o sistema com DISM e SFC · ACMR</title>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+
+<header>
+  <a class="logo" href="../../index.html">
+    <img src="../../logo_ACMR.jpg" alt="ACMR Consultoria" height="48" style="border-radius:4px;">
+    <div class="logo-name">ACMR<span>Consultoria</span></div>
+  </a>
+  <nav>
+    <a href="../../index.html">Início</a>
+    <a href="../../suporte-remoto.html">Suporte Remoto</a>
+    <a href="../../procedimentos.html" class="active">Procedimentos</a>
+    <a href="../../referencias.html">Referências</a>
+  </nav>
+</header>
+
+<main>
+  <div class="breadcrumb">
+    <a href="../../procedimentos.html">Procedimentos</a>
+    <span>›</span>
+    <a href="../../procedimentos.html">Windows</a>
+    <span>›</span>
+    DISM e SFC
+  </div>
+
+  <h1>Windows - Reparar o sistema com DISM e SFC</h1>
+
+  <div class="card" style="margin-bottom:1.5rem;">
+    <p>Repara arquivos do Windows ausentes ou corrompidos. Útil quando o Windows apresenta erros ou uma atualização não instala. O DISM conserta a base de arquivos do Windows, e o SFC usa essa base para corrigir o sistema. Por isso, siga a ordem.</p>
+    <p><strong>Requisitos:</strong> Windows 10 ou 11 · conta de administrador · internet</p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0;">Antes de começar</h2>
+    <p>1. Instale as atualizações pendentes do Windows e reinicie o computador.</p>
+    <p>2. Na pesquisa da barra de tarefas, digite <strong>prompt de comando</strong>.</p>
+    <p>3. Clique com o botão direito em <strong>Prompt de Comando</strong> e escolha <strong>Executar como administrador</strong>.</p>
+    <p>4. Confirme em <strong>Sim</strong>. Use essa mesma janela em todos os passos.</p>
+  </div>
+
+  <div class="cmd-block">
+    <div class="cmd-header">
+      <div class="cmd-header-left">
+        <span class="cmd-step">Passo 1</span>
+        <span class="cmd-title">Reparar a base de arquivos do Windows</span>
+      </div>
+      <button class="btn-copy" onclick="copiarComando(this)">Copiar</button>
+    </div>
+    <pre class="cmd-code">DISM.exe /Online /Cleanup-image /Restorehealth</pre>
+  </div>
+
+  <div class="card" style="margin-top:0.75rem; border-left:4px solid var(--accent);">
+    <p><strong>Aguarde:</strong> pode levar vários minutos. Só siga quando aparecer que a operação foi concluída com êxito.</p>
+  </div>
+
+  <div class="cmd-block">
+    <div class="cmd-header">
+      <div class="cmd-header-left">
+        <span class="cmd-step">Passo 2</span>
+        <span class="cmd-title">Verificar e corrigir os arquivos do sistema</span>
+      </div>
+      <button class="btn-copy" onclick="copiarComando(this)">Copiar</button>
+    </div>
+    <pre class="cmd-code">sfc /scannow</pre>
+  </div>
+
+  <div class="card" style="margin-top:0.75rem; border-left:4px solid var(--accent);">
+    <p><strong>Não feche a janela</strong> até a verificação chegar a 100%.</p>
+  </div>
+
+  <h2>O que significa o resultado do SFC</h2>
+
+  <div class="card">
+    <div class="tabela-rolagem">
+      <table class="tabela">
+        <thead><tr><th>O SFC informou que</th><th>O que fazer</th></tr></thead>
+        <tbody>
+          <tr><td>Não encontrou violação de integridade</td><td>Nada: os arquivos do sistema estão íntegros.</td></tr>
+          <tr><td>Encontrou arquivos corrompidos e os reparou</td><td>Reinicie e veja se o problema sumiu.</td></tr>
+          <tr><td>Não pôde corrigir alguns arquivos</td><td>Gere o relatório abaixo e fale com o suporte.</td></tr>
+          <tr><td>Não pôde executar a operação</td><td>Repita o Passo 2 com o Windows em Modo de Segurança.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="cmd-block">
+    <div class="cmd-header">
+      <div class="cmd-header-left">
+        <span class="cmd-step">Se precisar</span>
+        <span class="cmd-title">Gerar o relatório do SFC</span>
+      </div>
+      <button class="btn-copy" onclick="copiarComando(this)">Copiar</button>
+    </div>
+    <pre class="cmd-code">findstr /c:"[SR]" %windir%\Logs\CBS\CBS.log &gt;"%userprofile%\sfcdetails.txt"</pre>
+  </div>
+
+  <div class="card" style="margin-top:0.75rem; border-left:4px solid var(--accent);">
+    <p><strong>Nota:</strong> o comando cria o arquivo <strong>sfcdetails.txt</strong> na pasta do usuário administrador, como <code>C:\Users\nome-do-usuário</code>. Para abrir, digite na mesma janela: <code>notepad "%userprofile%\sfcdetails.txt"</code></p>
+  </div>
+
+  <div class="card">
+    <p><strong>Fonte:</strong> <a href="https://support.microsoft.com/pt-br/windows/experience/backup-recovery/use-the-system-file-checker-tool-to-repair-missing-or-corrupted-system-files" target="_blank" rel="noopener">Suporte da Microsoft, Verificador de Arquivos do Sistema</a></p>
+  </div>
+
+</main>
+
+<footer>ACMR Consultoria &middot; Rio de Janeiro &middot; RJ</footer>
+
+<script>
+function copiarComando(btn) {
+  var code = btn.closest('.cmd-block').querySelector('.cmd-code');
+  navigator.clipboard.writeText(code.textContent.trim()).then(function () {
+    btn.textContent = 'Copiado!';
+    btn.classList.add('copied');
+    setTimeout(function () {
+      btn.textContent = 'Copiar';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+}
+</script>
+
+</body>
+</html>
